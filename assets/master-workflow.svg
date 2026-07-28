@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#071B2A"/>
+      <stop offset="1" stop-color="#123E52"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#00131F" flood-opacity=".35"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#73D2DE"/>
+    </marker>
+    <style>
+      .title { font-family: Inter,Arial,sans-serif; font-size: 54px; font-weight: 700; fill: #F8FAFC; }
+      .subtitle { font-family: Inter,Arial,sans-serif; font-size: 24px; fill: #B7D7E4; }
+      .node-title { font-family: Inter,Arial,sans-serif; font-size: 24px; font-weight: 700; fill: #0B2535; }
+      .node-text { font-family: Inter,Arial,sans-serif; font-size: 18px; fill: #274B5B; }
+      .lane { font-family: Inter,Arial,sans-serif; font-size: 19px; font-weight: 700; fill: #8FD8E2; letter-spacing: 1px; }
+      .arrow { stroke: #73D2DE; stroke-width: 5; fill: none; marker-end: url(#arrow); }
+      .soft-arrow { stroke: #557E8F; stroke-width: 4; fill: none; marker-end: url(#arrow); stroke-dasharray: 10 10; }
+    </style>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="1450" cy="90" r="210" fill="#1F7890" opacity=".12"/>
+  <circle cx="80" cy="820" r="260" fill="#2DD4BF" opacity=".08"/>
+  <text x="80" y="90" class="title">Master Orchestrator</text>
+  <text x="82" y="132" class="subtitle">Campaign control, sequential processing, persistence, and run accounting</text>
+  <text x="80" y="198" class="lane">29 NODES · ORCHESTRATION AND PERSISTENCE</text>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="235" width="260" height="170" rx="24" fill="#F8FAFC"/>
+    <text x="100" y="283" class="node-title">1 · Campaign</text>
+    <text x="100" y="319" class="node-text">Manual trigger</text>
+<text x="100" y="347" class="node-text">Read Control</text>
+<text x="100" y="375" class="node-text">Validate configuration</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="390" y="235" width="260" height="170" rx="24" fill="#E8F8FB"/>
+    <text x="420" y="283" class="node-title">2 · Discovery</text>
+    <text x="420" y="319" class="node-text">Call sub-workflow</text>
+<text x="420" y="347" class="node-text">Normalize candidates</text>
+<text x="420" y="375" class="node-text">Check candidate count</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="710" y="235" width="260" height="170" rx="24" fill="#F8FAFC"/>
+    <text x="740" y="283" class="node-title">3 · Registry</text>
+    <text x="740" y="319" class="node-text">Lookup duplicate key</text>
+<text x="740" y="347" class="node-text">Evaluate recheck</text>
+<text x="740" y="375" class="node-text">Skip recent records</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1030" y="235" width="260" height="170" rx="24" fill="#FFF8E6"/>
+    <text x="1060" y="283" class="node-title">4 · Research</text>
+    <text x="1060" y="319" class="node-text">Sequential loop</text>
+<text x="1060" y="347" class="node-text">Controlled delay</text>
+<text x="1060" y="375" class="node-text">Call sub-workflow</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="350" y="545" width="360" height="185" rx="24" fill="#F0FDF4"/>
+    <text x="380" y="593" class="node-title">5 · Route</text>
+    <text x="380" y="629" class="node-text">Research Queue upsert</text>
+<text x="380" y="657" class="node-text">Qualified hard gate</text>
+<text x="380" y="685" class="node-text">Apply qualified-lead cap</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="850" y="545" width="360" height="185" rx="24" fill="#E8F8FB"/>
+    <text x="880" y="593" class="node-title">6 · Complete</text>
+    <text x="880" y="629" class="node-text">Preserve manual fields</text>
+<text x="880" y="657" class="node-text">Qualified Leads upsert</text>
+<text x="880" y="685" class="node-text">Write Run Log summary</text>
+  </g>
+<path d="M 330 320 L 390 320" class="arrow"/>
+<path d="M 650 320 L 710 320" class="arrow"/>
+<path d="M 970 320 L 1030 320" class="arrow"/>
+<path d="M 1160 405 L 1030 545" class="arrow"/>
+<path d="M 710 635 L 850 635" class="arrow"/>
+<path d="M 850 690 L 710 690" class="soft-arrow"/>
+</svg>
