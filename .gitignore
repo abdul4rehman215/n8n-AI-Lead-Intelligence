@@ -1,0 +1,32 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# n8n runtime data
+.n8n/
+n8n-data/
+
+# Local exports and research data
+private/
+raw-data/
+live-results/
+*.sqlite
+*.db
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary and build files
+tmp/
+dist/
+node_modules/
+*.log
+
