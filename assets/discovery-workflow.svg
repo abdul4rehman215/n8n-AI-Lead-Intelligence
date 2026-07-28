@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#071B2A"/>
+      <stop offset="1" stop-color="#123E52"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#00131F" flood-opacity=".35"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#73D2DE"/>
+    </marker>
+    <style>
+      .title { font-family: Inter,Arial,sans-serif; font-size: 54px; font-weight: 700; fill: #F8FAFC; }
+      .subtitle { font-family: Inter,Arial,sans-serif; font-size: 24px; fill: #B7D7E4; }
+      .node-title { font-family: Inter,Arial,sans-serif; font-size: 24px; font-weight: 700; fill: #0B2535; }
+      .node-text { font-family: Inter,Arial,sans-serif; font-size: 18px; fill: #274B5B; }
+      .lane { font-family: Inter,Arial,sans-serif; font-size: 19px; font-weight: 700; fill: #8FD8E2; letter-spacing: 1px; }
+      .arrow { stroke: #73D2DE; stroke-width: 5; fill: none; marker-end: url(#arrow); }
+      .soft-arrow { stroke: #557E8F; stroke-width: 4; fill: none; marker-end: url(#arrow); stroke-dasharray: 10 10; }
+    </style>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <circle cx="1450" cy="90" r="210" fill="#1F7890" opacity=".12"/>
+  <circle cx="80" cy="820" r="260" fill="#2DD4BF" opacity=".08"/>
+  <text x="80" y="90" class="title">Candidate Discovery</text>
+  <text x="82" y="132" class="subtitle">Multi-source candidate generation with ranking before research</text>
+  <text x="80" y="198" class="lane">13 NODES · OVERSAMPLE → MERGE → RANK → CAP</text>
+
+  <g filter="url(#shadow)">
+    <rect x="80" y="235" width="290" height="175" rx="24" fill="#F8FAFC"/>
+    <text x="110" y="283" class="node-title">Input Normalization</text>
+    <text x="110" y="319" class="node-text">Geography + industries</text>
+<text x="110" y="347" class="node-text">Search source controls</text>
+<text x="110" y="375" class="node-text">Pool size = cap × multiplier</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="455" y="215" width="300" height="185" rx="24" fill="#E8F8FB"/>
+    <text x="485" y="263" class="node-title">Google Places</text>
+    <text x="485" y="299" class="node-text">Bounded query matrix</text>
+<text x="485" y="327" class="node-text">Business identity fields</text>
+<text x="485" y="355" class="node-text">Stable Place ID</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="455" y="475" width="300" height="185" rx="24" fill="#FFF8E6"/>
+    <text x="485" y="523" class="node-title">OpenAI Web Search</text>
+    <text x="485" y="559" class="node-text">Complementary discovery</text>
+<text x="485" y="587" class="node-text">Public source URLs</text>
+<text x="485" y="615" class="node-text">Strict JSON schema</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="325" width="330" height="220" rx="24" fill="#F0FDF4"/>
+    <text x="890" y="373" class="node-title">Combine &amp; Rank</text>
+    <text x="890" y="409" class="node-text">Merge Place ID/domain/phone</text>
+<text x="890" y="437" class="node-text">Normalize industry families</text>
+<text x="890" y="465" class="node-text">Score geography + source fit</text>
+<text x="890" y="493" class="node-text">Apply Maximum Candidates last</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1280" y="325" width="250" height="220" rx="24" fill="#F8FAFC"/>
+    <text x="1310" y="373" class="node-title">Output</text>
+    <text x="1310" y="409" class="node-text">Candidate rank</text>
+<text x="1310" y="437" class="node-text">Pre-research score</text>
+<text x="1310" y="465" class="node-text">Discovery diagnostics</text>
+<text x="1310" y="493" class="node-text">Unique candidate items</text>
+  </g>
+<path d="M 370 320 L 455 300" class="arrow"/>
+<path d="M 370 350 L 455 560" class="arrow"/>
+<path d="M 755 300 L 860 390" class="arrow"/>
+<path d="M 755 560 L 860 480" class="arrow"/>
+<path d="M 1190 435 L 1280 435" class="arrow"/>
+</svg>

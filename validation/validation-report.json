@@ -1,0 +1,1715 @@
+{
+  "project": "n8n-ai-lead-intelligence",
+  "generatedAt": "2026-07-28T08:54:38.968Z",
+  "status": "passed",
+  "summary": {
+    "checks": 338,
+    "passed": 338,
+    "failed": 0
+  },
+  "validationScope": [
+    "repository completeness",
+    "workflow JSON and graph integrity",
+    "embedded JavaScript syntax",
+    "credential and instance sanitization",
+    "provider model/retry configuration",
+    "workbook schema and clean-data contract",
+    "formula error scan",
+    "sample data anonymization",
+    "secret patterns",
+    "local Markdown links",
+    "visual asset presence"
+  ],
+  "checks": [
+    {
+      "name": "Expected file: README.md",
+      "status": "pass",
+      "detail": "16434 bytes"
+    },
+    {
+      "name": "Expected file: LICENSE",
+      "status": "pass",
+      "detail": "1070 bytes"
+    },
+    {
+      "name": "Expected file: CHANGELOG.md",
+      "status": "pass",
+      "detail": "638 bytes"
+    },
+    {
+      "name": "Expected file: CITATION.cff",
+      "status": "pass",
+      "detail": "454 bytes"
+    },
+    {
+      "name": "Expected file: .gitignore",
+      "status": "pass",
+      "detail": "340 bytes"
+    },
+    {
+      "name": "Expected file: .env.example",
+      "status": "pass",
+      "detail": "203 bytes"
+    },
+    {
+      "name": "Expected file: workflows/01-master-orchestrator.json",
+      "status": "pass",
+      "detail": "78958 bytes"
+    },
+    {
+      "name": "Expected file: workflows/02-candidate-discovery.json",
+      "status": "pass",
+      "detail": "31654 bytes"
+    },
+    {
+      "name": "Expected file: workflows/03-research-and-qualification.json",
+      "status": "pass",
+      "detail": "97628 bytes"
+    },
+    {
+      "name": "Expected file: templates/AI_Lead_Intelligence_Template.xlsx",
+      "status": "pass",
+      "detail": "195267 bytes"
+    },
+    {
+      "name": "Expected file: examples/sample-campaign.tsv",
+      "status": "pass",
+      "detail": "1034 bytes"
+    },
+    {
+      "name": "Expected file: examples/sample-results-anonymized.csv",
+      "status": "pass",
+      "detail": "1033 bytes"
+    },
+    {
+      "name": "Expected file: docs/architecture.md",
+      "status": "pass",
+      "detail": "8088 bytes"
+    },
+    {
+      "name": "Expected file: docs/setup-guide.md",
+      "status": "pass",
+      "detail": "5734 bytes"
+    },
+    {
+      "name": "Expected file: docs/configuration-reference.md",
+      "status": "pass",
+      "detail": "4471 bytes"
+    },
+    {
+      "name": "Expected file: docs/qualification-and-scoring.md",
+      "status": "pass",
+      "detail": "5521 bytes"
+    },
+    {
+      "name": "Expected file: docs/spreadsheet-data-dictionary.md",
+      "status": "pass",
+      "detail": "12923 bytes"
+    },
+    {
+      "name": "Expected file: docs/api-and-model-contracts.md",
+      "status": "pass",
+      "detail": "4489 bytes"
+    },
+    {
+      "name": "Expected file: docs/testing-and-validation.md",
+      "status": "pass",
+      "detail": "6392 bytes"
+    },
+    {
+      "name": "Expected file: docs/troubleshooting.md",
+      "status": "pass",
+      "detail": "5712 bytes"
+    },
+    {
+      "name": "Expected file: docs/security-and-privacy.md",
+      "status": "pass",
+      "detail": "3882 bytes"
+    },
+    {
+      "name": "Expected file: docs/limitations-and-roadmap.md",
+      "status": "pass",
+      "detail": "4480 bytes"
+    },
+    {
+      "name": "Expected file: assets/architecture-overview.svg",
+      "status": "pass",
+      "detail": "4242 bytes"
+    },
+    {
+      "name": "Expected file: assets/architecture-overview.png",
+      "status": "pass",
+      "detail": "181894 bytes"
+    },
+    {
+      "name": "Expected file: assets/master-workflow.svg",
+      "status": "pass",
+      "detail": "4480 bytes"
+    },
+    {
+      "name": "Expected file: assets/master-workflow.png",
+      "status": "pass",
+      "detail": "185091 bytes"
+    },
+    {
+      "name": "Expected file: assets/discovery-workflow.svg",
+      "status": "pass",
+      "detail": "4246 bytes"
+    },
+    {
+      "name": "Expected file: assets/discovery-workflow.png",
+      "status": "pass",
+      "detail": "191126 bytes"
+    },
+    {
+      "name": "Expected file: assets/research-workflow.svg",
+      "status": "pass",
+      "detail": "4315 bytes"
+    },
+    {
+      "name": "Expected file: assets/research-workflow.png",
+      "status": "pass",
+      "detail": "188631 bytes"
+    },
+    {
+      "name": "Expected file: assets/spreadsheet-preview.png",
+      "status": "pass",
+      "detail": "116544 bytes"
+    },
+    {
+      "name": "Master: JSON parses",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: expected node count",
+      "status": "pass",
+      "detail": "29"
+    },
+    {
+      "name": "Master: inactive template",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: unique node names",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: top-level workflow ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: version ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: instance metadata removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: pinned data removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: credential bindings removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Manual Trigger",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Build Run Metadata",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Build Run Metadata",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Read Active Campaign",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Read Active Campaign",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Validate & Normalize Campaign",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Validate & Normalize Campaign",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Execute Discovery Workflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Execute Discovery Workflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Normalize & Dedupe Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Normalize & Dedupe Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Candidates Found?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Candidates Found?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Loop Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Build Empty Run Summary",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Loop Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Build Run Summary",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Lookup Research Registry",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Lookup Research Registry",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Evaluate Recheck Eligibility",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Evaluate Recheck Eligibility",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Research Required?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Research Required?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Wait",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Build Skipped Outcome",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Execute Research Workflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Normalize Outcome",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Normalize Outcome",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Upsert Research Queue",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Upsert Research Queue",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Qualified?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Qualified?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Apply Qualified Cap",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Wait & Continue",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Apply Qualified Cap",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Within Qualified Cap?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Within Qualified Cap?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Read Existing Qualified Lead",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Mark Cap Deferred",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Read Existing Qualified Lead",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Prepare Qualified Lead",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Prepare Qualified Lead",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Upsert Qualified Lead",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Upsert Qualified Lead",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Wait & Continue",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Mark Cap Deferred",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Upsert Research Queue",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Build Skipped Outcome",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Wait & Continue",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Wait & Continue",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Loop Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Build Run Summary",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Upsert Run Log",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Build Empty Run Summary",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Upsert Run Log",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Upsert Run Log",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Return Summary",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection source Wait",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: connection target Execute Research Workflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: every embedded JavaScript node parses",
+      "status": "pass",
+      "detail": "12 code nodes"
+    },
+    {
+      "name": "Discovery: JSON parses",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: expected node count",
+      "status": "pass",
+      "detail": "13"
+    },
+    {
+      "name": "Discovery: inactive template",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: unique node names",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: top-level workflow ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: version ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: instance metadata removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: pinned data removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: credential bindings removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source When Executed by Another Workflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Normalize Discovery Input",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source Normalize Discovery Input",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Build Places Query Items",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source Build Places Query Items",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Google Places Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source Google Places Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Google Places Text Search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target No Places Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source Google Places Text Search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Aggregate Places Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source No Places Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Aggregate Places Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source Aggregate Places Candidates",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Build OpenAI Discovery Request",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source Build OpenAI Discovery Request",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target OpenAI Search Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source OpenAI Search Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target OpenAI Web Discovery",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target No OpenAI Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source OpenAI Web Discovery",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Combine, Normalize & Cap",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection source No OpenAI Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: connection target Combine, Normalize & Cap",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: every embedded JavaScript node parses",
+      "status": "pass",
+      "detail": "7 code nodes"
+    },
+    {
+      "name": "Research: JSON parses",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: expected node count",
+      "status": "pass",
+      "detail": "40"
+    },
+    {
+      "name": "Research: inactive template",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: unique node names",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: top-level workflow ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: version ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: instance metadata removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: pinned data removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: credential bindings removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source When Executed by Another Workflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Normalize Candidate",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Normalize Candidate",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Website Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Website Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Fetch Homepage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target No Website Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Fetch Homepage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target HTTP Fallback Required?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source No Website Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse Homepage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Parse Homepage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Build Supporting Page Requests",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Build Supporting Page Requests",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Supporting Page Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Supporting Page Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Fetch Supporting Pages",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target No Supporting Page Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Fetch Supporting Pages",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Aggregate Website Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source No Supporting Page Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Aggregate Website Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Aggregate Website Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Build Auxiliary File Requests",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Build Auxiliary File Requests",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Auxiliary Request Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Auxiliary Request Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Fetch Robots & Sitemap",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target No Auxiliary Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Fetch Robots & Sitemap",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Aggregate Auxiliary Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source No Auxiliary Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Aggregate Auxiliary Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Aggregate Auxiliary Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target PageSpeed Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source PageSpeed Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Run Mobile PageSpeed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target No PageSpeed Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Run Mobile PageSpeed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse PageSpeed Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source No PageSpeed Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse PageSpeed Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Parse PageSpeed Evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Hunter Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Hunter Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Hunter Domain Search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target No Hunter Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Hunter Domain Search",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Select Public Contacts",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source No Hunter Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Select Public Contacts",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Select Public Contacts",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Email Verification Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Email Verification Available?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Hunter Email Verifier",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target No Email Verification Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Hunter Email Verifier",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse Email Verification",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source No Email Verification Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse Email Verification",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Parse Email Verification",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target LinkedIn Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source LinkedIn Enabled?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Approved LinkedIn Adapter",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target No LinkedIn Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Approved LinkedIn Adapter",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse LinkedIn Adapter",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source No LinkedIn Placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse LinkedIn Adapter",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Parse LinkedIn Adapter",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Build OpenAI Research Request",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Build OpenAI Research Request",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target OpenAI Evidence Extraction",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source OpenAI Evidence Extraction",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse OpenAI Research",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Parse OpenAI Research",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Deterministic Qualification",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source HTTP Fallback Required?",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Fetch Homepage HTTP Fallback",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse Homepage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Fetch Homepage HTTP Fallback",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Mark HTTP Fallback Response",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection source Mark HTTP Fallback Response",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: connection target Parse Homepage",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: every embedded JavaScript node parses",
+      "status": "pass",
+      "detail": "21 code nodes"
+    },
+    {
+      "name": "Master: six Google Sheets nodes",
+      "status": "pass",
+      "detail": "6"
+    },
+    {
+      "name": "Master: Read Active Campaign uses public Sheet placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: Read Active Campaign uses tab name instead of private GID",
+      "status": "pass",
+      "detail": "Control"
+    },
+    {
+      "name": "Master: Lookup Research Registry uses public Sheet placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: Lookup Research Registry uses tab name instead of private GID",
+      "status": "pass",
+      "detail": "Research Queue"
+    },
+    {
+      "name": "Master: Upsert Research Queue uses public Sheet placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: Upsert Research Queue uses tab name instead of private GID",
+      "status": "pass",
+      "detail": "Research Queue"
+    },
+    {
+      "name": "Master: Read Existing Qualified Lead uses public Sheet placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: Read Existing Qualified Lead uses tab name instead of private GID",
+      "status": "pass",
+      "detail": "Qualified Leads"
+    },
+    {
+      "name": "Master: Upsert Qualified Lead uses public Sheet placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: Upsert Qualified Lead uses tab name instead of private GID",
+      "status": "pass",
+      "detail": "Qualified Leads"
+    },
+    {
+      "name": "Master: Upsert Run Log uses public Sheet placeholder",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: Upsert Run Log uses tab name instead of private GID",
+      "status": "pass",
+      "detail": "Run Log"
+    },
+    {
+      "name": "Master: Execute Discovery Workflow private workflow ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Master: Execute Research Workflow private workflow ID removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: web-search model remains configured",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Discovery: web search options remain enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: supplied-evidence model remains configured",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: web search remains disabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Research: strict JSON Schema remains enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Google Places Text Search: retry enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Google Places Text Search: maximum tries is three",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Google Places Text Search: retry delay is five seconds",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "OpenAI Web Discovery: retry enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "OpenAI Web Discovery: maximum tries is three",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "OpenAI Web Discovery: retry delay is five seconds",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Run Mobile PageSpeed: retry enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Run Mobile PageSpeed: maximum tries is three",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Run Mobile PageSpeed: retry delay is five seconds",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Hunter Domain Search: retry enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Hunter Domain Search: maximum tries is three",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Hunter Domain Search: retry delay is five seconds",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Hunter Email Verifier: retry enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Hunter Email Verifier: maximum tries is three",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Hunter Email Verifier: retry delay is five seconds",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "OpenAI Evidence Extraction: retry enabled",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "OpenAI Evidence Extraction: maximum tries is three",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "OpenAI Evidence Extraction: retry delay is five seconds",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: Control has 34 columns",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: Control has expected populated rows",
+      "status": "pass",
+      "detail": "1"
+    },
+    {
+      "name": "Workbook: Qualified Leads has 44 columns",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: Qualified Leads has expected populated rows",
+      "status": "pass",
+      "detail": "0"
+    },
+    {
+      "name": "Workbook: Research Queue has 64 columns",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: Research Queue has expected populated rows",
+      "status": "pass",
+      "detail": "0"
+    },
+    {
+      "name": "Workbook: Run Log has 15 columns",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: Run Log has expected populated rows",
+      "status": "pass",
+      "detail": "0"
+    },
+    {
+      "name": "Workbook: Lists has 19 columns",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: Lists has expected populated rows",
+      "status": "pass",
+      "detail": "7"
+    },
+    {
+      "name": "Workbook: public example is inactive",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: public example is fictional",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: OpenAI Search controlled value is present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: obsolete Gemini Search label is absent",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook: no visible formula errors",
+      "status": "pass",
+      "detail": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+    },
+    {
+      "name": "Example campaign: header and one row",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Example campaign: 34 tab-separated fields",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Example campaign: inactive",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Example results: only reserved example domains",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Example results: explicit qualified/review/rejected routes",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Secret scan: no OpenAI key",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Secret scan: no Google API key",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Secret scan: no GitHub token",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Secret scan: no Bearer token",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Secret scan: no Private key",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (1Z0hbtG5…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (GkfRS9sr…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (xRpFyVFY…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (GYxKm1eI…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (EyEhIAMf…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (crxDrEnF…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (wXQBq2gH…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (Gfv9bgcR…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Sanitization: private marker removed (51ddb79b…)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook sanitization: private value Bizzarro… absent",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook sanitization: private value matthew@… absent",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook sanitization: private value ChIJWSpm… absent",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Workbook sanitization: private value 1Z0hbtG5… absent",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → LICENSE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → assets/architecture-overview.png",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/architecture.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/qualification-and-scoring.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/testing-and-validation.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → templates/AI_Lead_Intelligence_Template.xlsx",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/setup-guide.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → examples/sample-campaign.tsv",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/security-and-privacy.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/limitations-and-roadmap.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/architecture.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/setup-guide.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/configuration-reference.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/qualification-and-scoring.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/spreadsheet-data-dictionary.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/api-and-model-contracts.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/testing-and-validation.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/troubleshooting.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/security-and-privacy.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → docs/limitations-and-roadmap.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: README.md → LICENSE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: docs/architecture.md → ../assets/architecture-overview.png",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: docs/architecture.md → ../assets/master-workflow.png",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: docs/architecture.md → ../assets/discovery-workflow.png",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Markdown link: docs/architecture.md → ../assets/research-workflow.png",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "Asset is non-empty: assets/architecture-overview.png",
+      "status": "pass",
+      "detail": "181894 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/architecture-overview.svg",
+      "status": "pass",
+      "detail": "4242 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/discovery-workflow.png",
+      "status": "pass",
+      "detail": "191126 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/discovery-workflow.svg",
+      "status": "pass",
+      "detail": "4246 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/master-workflow.png",
+      "status": "pass",
+      "detail": "185091 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/master-workflow.svg",
+      "status": "pass",
+      "detail": "4480 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/research-workflow.png",
+      "status": "pass",
+      "detail": "188631 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/research-workflow.svg",
+      "status": "pass",
+      "detail": "4315 bytes"
+    },
+    {
+      "name": "Asset is non-empty: assets/spreadsheet-preview.png",
+      "status": "pass",
+      "detail": "116544 bytes"
+    }
+  ]
+}

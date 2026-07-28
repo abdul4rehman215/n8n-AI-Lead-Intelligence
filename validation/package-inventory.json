@@ -1,0 +1,189 @@
+{
+  "project": "n8n-ai-lead-intelligence",
+  "version": "2.0.0-portfolio",
+  "generatedAt": "2026-07-28T08:55:40.569Z",
+  "fileCountExcludingChecksums": 36,
+  "totalBytesExcludingChecksums": 1423493,
+  "files": [
+    {
+      "path": ".env.example",
+      "sizeBytes": 203,
+      "sha256": "581fea98b60b83851b6ae3de2c6921705ed59b12213b1e59e8a5e27eb7f391c8"
+    },
+    {
+      "path": ".gitignore",
+      "sizeBytes": 340,
+      "sha256": "5ef4ac1f7a1cf69e0c2bbeaac183099e869c481d998bcaa3073cdcad58687b7e"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sizeBytes": 638,
+      "sha256": "c2577ebb405d3919b84bd1ec10bf0aec28c8155aa6ebc00c770fff3ad4739cab"
+    },
+    {
+      "path": "CITATION.cff",
+      "sizeBytes": 454,
+      "sha256": "a00ef3e61234c8472088e73233bf08034fedae423e9f55a049cf2eb78aa41897"
+    },
+    {
+      "path": "LICENSE",
+      "sizeBytes": 1070,
+      "sha256": "6405105a6bbdd538f7f8e8d3ee3d6e46ca53836837fd73157fcbb3c96e6cccb4"
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 16434,
+      "sha256": "4c419887db2425a94dd4cc64f4b0d149533b425f3228b95ec5c5cc9c5e747233"
+    },
+    {
+      "path": "assets/architecture-overview.png",
+      "sizeBytes": 181894,
+      "sha256": "f7ec690c84c1f086ae9ad636a0e8820c8c47e6df6020e67812ae7d88461f72a0"
+    },
+    {
+      "path": "assets/architecture-overview.svg",
+      "sizeBytes": 4242,
+      "sha256": "76be892e4908c8f626537c518dcf78190a41541b4fc4f493d9bb0dc41b42b8df"
+    },
+    {
+      "path": "assets/discovery-workflow.png",
+      "sizeBytes": 191126,
+      "sha256": "6d82850854b863cdb1dc8ffc595dea5372c80f841db2e006c19569c58bc174d1"
+    },
+    {
+      "path": "assets/discovery-workflow.svg",
+      "sizeBytes": 4246,
+      "sha256": "4cd3f03736fba71dba7c919df5db5b6bcd492f08aaf53b2617763bc16b87749b"
+    },
+    {
+      "path": "assets/master-workflow.png",
+      "sizeBytes": 185091,
+      "sha256": "c3ad0fb6020cedeca5fb44903b87543a1a8f79e6849e642800cbfa0310ab99d6"
+    },
+    {
+      "path": "assets/master-workflow.svg",
+      "sizeBytes": 4480,
+      "sha256": "eb55d0919cf42a41c369ef7434a854bc9b2bd5a981e17ed74bbcd4539e570616"
+    },
+    {
+      "path": "assets/research-workflow.png",
+      "sizeBytes": 188631,
+      "sha256": "fe5ca44983b3e86206ee54d6c661506da2937c693a504104b0170391991fed0c"
+    },
+    {
+      "path": "assets/research-workflow.svg",
+      "sizeBytes": 4315,
+      "sha256": "be62516dfe716365e54270f019b83e4c3dec27059beefdfbf91efe2fa8358f88"
+    },
+    {
+      "path": "assets/spreadsheet-preview.png",
+      "sizeBytes": 116544,
+      "sha256": "18613d388550234c61dbc9faa3e769a73a3d91a8b3a54045697cdff7ee25ca3e"
+    },
+    {
+      "path": "docs/api-and-model-contracts.md",
+      "sizeBytes": 4489,
+      "sha256": "4e2a634184ad5466ad8a5379d881c97e9054a29fbc7c57cb81a95ffec7ce7997"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sizeBytes": 8088,
+      "sha256": "00cb70a903e8ce3f1b44d1f53dba97c7024b67512fc0f06d43b76b96a5a2e4f9"
+    },
+    {
+      "path": "docs/configuration-reference.md",
+      "sizeBytes": 4471,
+      "sha256": "f2b454d12ae036005ea934cfa8ee96811b665b4b0d63e807afd4113f200c3a78"
+    },
+    {
+      "path": "docs/limitations-and-roadmap.md",
+      "sizeBytes": 4480,
+      "sha256": "5025c96a76975146ed5996b26a8bafc1ac28eedf48e9526738128fbe3b81e211"
+    },
+    {
+      "path": "docs/qualification-and-scoring.md",
+      "sizeBytes": 5521,
+      "sha256": "063a9cb40bff7d0ea14e63fdcc24f10d7cc7d1bbd31ce481cfb074c3c59a28b6"
+    },
+    {
+      "path": "docs/security-and-privacy.md",
+      "sizeBytes": 3882,
+      "sha256": "6bc45e81a55543f427d439b03a3ca54c417a0316e57bf31ef8a650195fb6f3ea"
+    },
+    {
+      "path": "docs/setup-guide.md",
+      "sizeBytes": 5734,
+      "sha256": "50c562550e7013cc6d4d8adf408bc252205d9d51735ac12a70d8d8414a2eb8da"
+    },
+    {
+      "path": "docs/spreadsheet-data-dictionary.md",
+      "sizeBytes": 12923,
+      "sha256": "47caa81f1f33ac1a61c4e83508b1bcd48fda5b25769d0d65011046adcbb31f0c"
+    },
+    {
+      "path": "docs/testing-and-validation.md",
+      "sizeBytes": 6392,
+      "sha256": "9ea8ca40fd60a32bc68071a961240e953d3c4ab81db6d761daf97faab6495f74"
+    },
+    {
+      "path": "docs/troubleshooting.md",
+      "sizeBytes": 5712,
+      "sha256": "454dcca66b8c7266deab28c2da7a77924dcb70569e1d481d93a9b58e838baaac"
+    },
+    {
+      "path": "examples/sample-campaign.tsv",
+      "sizeBytes": 1034,
+      "sha256": "bf16094fddaecf9a3d360431f945117689945826ed8aeb3f590c853447e99afa"
+    },
+    {
+      "path": "examples/sample-results-anonymized.csv",
+      "sizeBytes": 1033,
+      "sha256": "44c05b87554b267fc9bfa92b1be5c0694640ae9f49bdd11e6187641d6f968cc1"
+    },
+    {
+      "path": "templates/AI_Lead_Intelligence_Template.xlsx",
+      "sizeBytes": 195267,
+      "sha256": "0e55825879e317896700ae6034075fa07cbb760e57426dd5120e0f3fef787895"
+    },
+    {
+      "path": "validation/VALIDATION_REPORT.md",
+      "sizeBytes": 825,
+      "sha256": "767e1e646dd48576ab245a818feb2961e833898c2124cd9c2bc042ff38a034c2"
+    },
+    {
+      "path": "validation/build-manifest.json",
+      "sizeBytes": 7320,
+      "sha256": "79157f345f54fc692703dd22e499550374cece1e6529a6e0a6ba85acbcd53baf"
+    },
+    {
+      "path": "validation/private-source-hashes.json",
+      "sizeBytes": 548,
+      "sha256": "4e0551324a89d282124f7def215b47293eb061bf92554d67ff07e428c4dfe8de"
+    },
+    {
+      "path": "validation/validation-report.json",
+      "sizeBytes": 42217,
+      "sha256": "2b086bf663f2abd2810b765d1d2edfba448e835b441357844907e0d61d512532"
+    },
+    {
+      "path": "validation/workbook-inspection.json",
+      "sizeBytes": 5609,
+      "sha256": "dc391e84ffe04661c803aff5aa1dacd80f21507710f4a004c49419510064c636"
+    },
+    {
+      "path": "workflows/01-master-orchestrator.json",
+      "sizeBytes": 78958,
+      "sha256": "a2005170a2e2b168d4a76d9f455d452b6424bf5f4898141f6ec97f3ddfd09085"
+    },
+    {
+      "path": "workflows/02-candidate-discovery.json",
+      "sizeBytes": 31654,
+      "sha256": "871b1649c7b6faae1d13c697d9767cedf679e685df3516e2cfe2b420337bcfaf"
+    },
+    {
+      "path": "workflows/03-research-and-qualification.json",
+      "sizeBytes": 97628,
+      "sha256": "7d96f38ba43257dde2dfc51d68db9a62aa55d10654bb77cc37bf743bfed47866"
+    }
+  ]
+}

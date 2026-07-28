@@ -1,0 +1,8 @@
+{
+  "note": "Hashes prove which private v2 exports were sanitized; the private exports are not included.",
+  "sources": {
+    "AI_Lead_Intelligence_01_Master_Orchestrator_Production_v2.json": "681399b0f4db5f91b8e37d2aed807285a1ccb75e95432fb0f740c0f4867eaa1c",
+    "AI_Lead_Intelligence_02_Candidate_Discovery_Production_v2.json": "6bbc8d2266e7bb07809d1f29649a72bbf11d25e5bee700f8dc675b89eec7d410",
+    "AI_Lead_Intelligence_03_Research_and_Qualification_Production_v2.json": "9a45e5288bb9041f021298597a3e816f64e144717aae399f922e686e96bbed8b"
+  }
+}
