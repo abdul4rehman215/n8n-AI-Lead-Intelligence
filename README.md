@@ -1,6 +1,6 @@
 # AI Lead Intelligence System
 
-> Evidence-backed lead discovery and qualification with n8n, OpenAI, Google Places, PageSpeed, Hunter, and Google Sheets.
+Three n8n workflows that find businesses matching a campaign, check the public evidence about each one, and sort them into `Qualified`, `Needs Review` or `Rejected`. In a controlled test it researched five businesses and sent all five to a person, because the decision-maker or company-size evidence was incomplete.
 
 [![n8n](https://img.shields.io/badge/automation-n8n-EA4B71?logo=n8n&logoColor=white)](https://n8n.io/)
 [![JavaScript](https://img.shields.io/badge/logic-JavaScript-F7DF1E?logo=javascript&logoColor=111827)](https://developer.mozilla.org/docs/Web/JavaScript)
@@ -8,50 +8,6 @@
 [![Google Sheets](https://img.shields.io/badge/operations-Google%20Sheets-34A853?logo=googlesheets&logoColor=white)](https://www.google.com/sheets/about/)
 [![Status](https://img.shields.io/badge/status-controlled%20production%20testing-F59E0B)](#project-status)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2563EB.svg)](LICENSE)
-
-![AI Lead Intelligence architecture](assets/architecture-overview.png)
-
-## Executive summary
-
-AI Lead Intelligence is a configurable three-workflow n8n system that discovers businesses, consolidates duplicate records, ranks candidates, collects public evidence, verifies contact data, identifies service opportunities, and routes each candidate to `Qualified`, `Needs Review`, or `Rejected`.
-
-The core design choice is deliberate: AI is used for search and conservative evidence extraction, while deterministic JavaScript controls scoring and final qualification. A candidate cannot pass merely because a model produced a persuasive description or a numeric score. Required contacts, market fit, company-size fit, evidence strength, source conflicts, and the campaign threshold are evaluated as separate gates.
-
-The system ends at research and qualification. It does not send outreach, message prospects, or book meetings.
-
-## The problem
-
-Traditional lead lists often fail at the point where they become operational:
-
-- sources disagree about the business, decision-maker, or contact information;
-- the first search result is accepted before better candidates are compared;
-- generated emails are mistaken for verified public contacts;
-- weak observations such as missing JSON-LD are presented as urgent sales problems;
-- AI-written summaries are allowed to make the final qualification decision;
-- partial failures are hidden, making the output difficult to audit;
-- large batches create rate-limit, duplication, and retry problems.
-
-The engineering problem was therefore not simply “find leads.” It was to build a repeatable evidence pipeline whose decisions remain explainable after the workflow finishes.
-
-## What the system does
-
-- Defines campaigns through a 34-field Google Sheets control row.
-- Discovers candidates through Google Places and OpenAI web search.
-- Oversamples before ranking, rather than researching the first result returned.
-- Merges duplicate businesses using Place ID, normalized domain, phone, and name/location signals.
-- Normalizes equivalent industries such as `Real Estate Agent`, `Real Estate Agency`, `Brokerage`, and `Realtor`.
-- Audits websites, supporting pages, robots.txt, sitemap.xml, mobile PageSpeed, metadata, and sampled broken pages.
-- Extracts complete 7–15 digit international phone numbers and rejects partial fragments.
-- Prioritizes official-site contacts and detects conflicts with third-party sources.
-- Uses Hunter Domain Search and Email Verifier for public email evidence.
-- Supports an optional approved LinkedIn enrichment adapter without embedding cookies or bypass logic.
-- Uses strict JSON Schema for OpenAI discovery and evidence extraction.
-- Applies a transparent 100-point score and independent hard gates.
-- Upserts research, qualified leads, and run summaries into Google Sheets.
-- Keeps provider diagnostics visible without erasing successful evidence from other providers.
-- Processes 1, 5, or 10 candidates sequentially with configurable spacing and retries.
-
-## Architecture
 
 ```mermaid
 flowchart TD
@@ -68,6 +24,31 @@ flowchart TD
     F --> L["Research Queue"]
 ```
 
+**The system ends at research and qualification. It does not send outreach, message prospects, or book meetings.**
+
+## Open these first
+
+| Page | Why |
+|---|---|
+| [Sample results](examples/sample-results-anonymized.csv) | One qualified, one for review and one rejected, each with its reason (fictional businesses) |
+| [Qualification and scoring](docs/qualification-and-scoring.md) | The exact rules, and why a score of 87 can still fail |
+| [Testing and validation](docs/testing-and-validation.md) | The controlled run, and the defects I turned into regression tests |
+
+## The problem it solves
+
+Lead lists tend to fail when someone tries to use them. Sources disagree about who runs the business, a guessed email passes for a verified one, and an AI summary ends up making the decision.
+
+For a business that sells services such as local SEO or website redesign, this would replace the first round of manual research. You describe the market, the services you offer and what counts as a fit in one spreadsheet row. You get back a ranked, de-duplicated set of businesses with contacts, website issues, source links and the reason for each decision. A person still checks every candidate before anyone is contacted.
+
+## How it works
+
+1. You fill in a campaign row in Google Sheets and run the Master workflow by hand.
+2. Discovery searches Google Places and OpenAI web search, merges duplicates and ranks what it found.
+3. Research checks the best candidates one at a time: website, PageSpeed, contact details and Hunter email verification.
+4. OpenAI structures the collected evidence. It does not decide who qualifies.
+5. JavaScript rules check the sources, calculate the score and apply the hard gates.
+6. Every result goes to `Research Queue`, passing leads go to `Qualified Leads`, and the totals go to `Run Log`.
+
 | Component | Responsibility | Size |
 |---|---|---:|
 | Master Orchestrator | Campaign validation, sub-workflow execution, sequential processing, caps, persistence, and run accounting | 29 nodes |
@@ -75,44 +56,7 @@ flowchart TD
 | Research & Qualification | Website/contact research, evidence extraction, scoring, hard gates, and output shaping | 40 nodes |
 | Google Sheets | Campaign control, evidence registry, qualified output, run log, and controlled lists | 5 tabs |
 
-See [Architecture and execution flow](docs/architecture.md) for the node-stage maps and data contracts.
-
-## End-to-end flow
-
-1. An operator fills a campaign row in `Control` while `Active` remains `FALSE`.
-2. After review, the operator sets exactly one row to `TRUE`.
-3. The Master is executed manually.
-4. Campaign values are parsed, normalized, bounded, and validated.
-5. Discovery builds an oversampled pool from enabled providers.
-6. Duplicate businesses are merged and ranked for target fit and evidence quality.
-7. The best `Maximum Candidates` records enter a sequential research loop.
-8. The registry prevents unnecessary re-research before `Recheck After Days`.
-9. Research collects website, performance, contact, and optional enrichment evidence.
-10. `gpt-4o-mini` structures only the supplied research evidence.
-11. Deterministic code validates sources, calculates the score, and applies hard gates.
-12. Every researched record is upserted to `Research Queue`.
-13. Passing records are capped and upserted to `Qualified Leads`.
-14. The Master writes aggregate counts and execution status to `Run Log`.
-
-> `Active = TRUE` selects the campaign; it does not launch the current version automatically. The Master uses a Manual Trigger. Sheet-only launch automation requires a future request/claim/lock mechanism to prevent duplicate executions.
-
-## Evidence model
-
-Evidence is evaluated by source and by claim:
-
-| Tier | Typical sources | Use |
-|---|---|---|
-| 1 | Official business website, public registry | Identity, decision-maker, contacts, services |
-| 2 | Google Places, measured PageSpeed output | Business status, location, public phone, technical measurements |
-| 3 | Hunter public sources, approved LinkedIn adapter | Contact and role enrichment |
-| 4 | OpenAI web discovery with public source URLs | Complementary candidate discovery |
-| 5 | Inference | Review support only; never a substitute for required evidence |
-
-Important claims carry their own source URLs. A URL being on the correct domain is insufficient: the exact supplied URL must be part of the known evidence set.
-
-## Qualification model
-
-The score has five bounded components:
+## How a lead qualifies
 
 | Component | Maximum | What contributes |
 |---|---:|---|
@@ -136,161 +80,37 @@ A high score is necessary but not sufficient. Auto-qualification also requires:
 
 Missing JSON-LD, robots.txt, sitemap.xml, or one optional metadata field is weak evidence by itself and cannot satisfy the strong-opportunity gate.
 
-See [Qualification and scoring](docs/qualification-and-scoring.md) for exact rules.
-
-## Technology stack
-
-| Layer | Technology |
-|---|---|
-| Orchestration | n8n |
-| Workflow logic | JavaScript Code nodes |
-| Campaign and operations layer | Google Sheets |
-| Business discovery | Google Places API, OpenAI web search |
-| Evidence extraction | OpenAI `gpt-4o-mini` with strict JSON Schema |
-| Website research | n8n HTTP Request nodes and deterministic HTML parsing |
-| Performance | Google PageSpeed Insights |
-| Email enrichment | Hunter Domain Search and Email Verifier |
-| Optional enrichment | Approved LinkedIn adapter |
-
-The exported templates use `/v1/chat/completions` for their tested OpenAI contracts. Review provider model availability and pricing before deployment.
-
 ## Project status
 
 **Status: controlled production testing.**
 
-The production-hardening regression suite passed **234 checks** covering:
+| Controlled five-candidate test | Result |
+|---|---:|
+| Raw candidates discovered | 22 |
+| Duplicates merged | 6 |
+| Highest-ranked candidates researched | 5 |
+| Technical errors | 0 |
+| Automatically qualified | 0 |
+| Routed to human review | 5 |
 
-- JSON structure, node names, and graph connections;
-- embedded JavaScript syntax;
-- retry and delay configuration;
-- Google Sheets schema alignment;
-- HTTPS redirect handling;
-- complete US and international phone parsing;
-- partial-phone rejection;
-- industry equivalence;
-- ranking before candidate capping;
-- strong-opportunity gating;
-- source-conflict review routing;
-- workbook formula and layout validation.
+This is a validation snapshot, not a benchmark or guarantee of future lead quality.
 
-A controlled five-candidate test discovered 22 raw candidates, merged six duplicates, researched the five highest-ranked records, encountered zero technical errors, and routed all five to human review because required decision-maker or company-size evidence was incomplete. This is a validation snapshot, not a benchmark or guarantee of future lead quality.
-
-An earlier single-candidate test exposed two defects—incorrect HTTPS status after redirects and a partial `(917)` phone match. Both defects were corrected and added to regression tests. That learning loop is documented in [Testing and validation](docs/testing-and-validation.md).
-
-## Repository structure
-
-```text
-n8n-ai-lead-intelligence/
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── CITATION.cff
-├── workflows/
-│   ├── 01-master-orchestrator.json
-│   ├── 02-candidate-discovery.json
-│   └── 03-research-and-qualification.json
-├── templates/
-│   └── AI_Lead_Intelligence_Template.xlsx
-├── examples/
-│   ├── sample-campaign.tsv
-│   └── sample-results-anonymized.csv
-├── docs/
-│   ├── architecture.md
-│   ├── setup-guide.md
-│   ├── configuration-reference.md
-│   ├── qualification-and-scoring.md
-│   ├── spreadsheet-data-dictionary.md
-│   ├── api-and-model-contracts.md
-│   ├── testing-and-validation.md
-│   ├── troubleshooting.md
-│   ├── security-and-privacy.md
-│   └── limitations-and-roadmap.md
-├── assets/
-└── validation/
-```
+The production-hardening regression suite passed **234 checks**, covering the workflow graph, parsing, ranking, scoring gates and the workbook. An earlier single-candidate test exposed two defects: an incorrect HTTPS status after redirects and a partial `(917)` phone match. Both were corrected and added to the regression tests.
 
 ## Quick start
 
-### 1. Import the workbook
+1. Upload [AI_Lead_Intelligence_Template.xlsx](templates/AI_Lead_Intelligence_Template.xlsx) to Google Drive and open it as a native Google Sheet. Keep the tab names `Control`, `Qualified Leads`, `Research Queue`, `Run Log` and `Lists` unchanged.
+2. Import the workflows in this order:
+   1. `workflows/02-candidate-discovery.json`
+   2. `workflows/03-research-and-qualification.json`
+   3. `workflows/01-master-orchestrator.json`
+3. Create credentials in n8n for Google Sheets OAuth2, Google Places, PageSpeed, Hunter and OpenAI. Do not paste API keys into Code, Set, or Sticky Note nodes.
+4. Point every Master Google Sheets node to your workbook, then select the imported workflows in `Execute Discovery Workflow` and `Execute Research Workflow`.
+5. Configure one city and one industry with `Maximum Candidates = 1`. Set `Active = TRUE` last, and on one row only.
+6. Execute the Master manually, then audit every saved source, contact, and score.
+7. Increase to 5, then 10 only after the prior stage passes.
 
-Upload [AI_Lead_Intelligence_Template.xlsx](templates/AI_Lead_Intelligence_Template.xlsx) to Google Drive and open it as a native Google Sheet. Keep these tab names unchanged:
-
-1. `Control`
-2. `Qualified Leads`
-3. `Research Queue`
-4. `Run Log`
-5. `Lists`
-
-The workbook contains one inactive fictional campaign and no live leads.
-
-### 2. Import workflows
-
-Import in this order:
-
-1. `workflows/02-candidate-discovery.json`
-2. `workflows/03-research-and-qualification.json`
-3. `workflows/01-master-orchestrator.json`
-
-The public exports intentionally contain no credential IDs, Google Sheet ID, tab GIDs, n8n instance ID, or sub-workflow IDs.
-
-### 3. Configure credentials
-
-Create and select:
-
-- Google Sheets OAuth2;
-- Google Places header authentication;
-- Google PageSpeed query authentication;
-- Hunter header authentication;
-- OpenAI API;
-- optional approved LinkedIn adapter configuration.
-
-Store secrets in n8n credentials. Do not paste API keys into Code, Set, or Sticky Note nodes.
-
-### 4. Bind resources
-
-- Point every Master Google Sheets node to the imported workbook.
-- Confirm each node uses the correct tab shown in the setup guide.
-- In `Execute Discovery Workflow`, select the imported Discovery workflow.
-- In `Execute Research Workflow`, select the imported Research workflow.
-
-### 5. Run a controlled test
-
-- Keep the example campaign inactive while editing.
-- Configure one city and one industry.
-- Start with `Maximum Candidates = 1`.
-- Set `Active = TRUE` only after validation.
-- Execute the Master manually.
-- Audit every saved source, contact, and score.
-- Increase to 5, then 10 only after the prior stage passes.
-
-Full instructions: [Setup guide](docs/setup-guide.md).
-
-## Campaign example
-
-The repository includes a tab-separated 34-column example:
-
-```text
-Demo — Bengaluru dental clinics
-India → Bengaluru
-Dentist; Dental Clinic
-Independent / SMB
-Local SEO; Website Redesign; Performance Optimization; Google Ads
-Balanced, score 70, review 55, research 5, qualified cap 3
-```
-
-Use [sample-campaign.tsv](examples/sample-campaign.tsv) for a direct spreadsheet paste.
-
-## Security and publication safety
-
-- No API key is embedded.
-- Credential bindings are removed.
-- Google Sheet document IDs and tab GIDs are removed.
-- n8n workflow and instance identifiers are removed.
-- The workbook contains no real research rows.
-- Examples use reserved `.example` domains and fictional contacts.
-- Outreach is intentionally excluded.
-
-Read [Security and privacy](docs/security-and-privacy.md) before using public business data.
+`Active = TRUE` selects the campaign. It does not start a run. Full instructions are in the [setup guide](docs/setup-guide.md), and [sample-campaign.tsv](examples/sample-campaign.tsv) can be pasted straight into the sheet.
 
 ## Known limitations
 
@@ -304,25 +124,15 @@ Read [Security and privacy](docs/security-and-privacy.md) before using public bu
 - Human review remains necessary before outreach.
 - The workflow has not been benchmarked as a universal lead-quality system.
 
-## Roadmap
+## Responsible use
 
-- Sheet-only run requests with atomic campaign claiming and duplicate-run protection.
-- Scheduled execution with run locks and idempotent recovery.
-- Resumable long-running batches.
-- Adaptive provider budgets and backoff.
-- JavaScript-rendered website inspection.
-- Stronger company-size enrichment.
-- Review/approval interface.
-- Evidence freshness and historical score comparison.
-- CRM export adapters.
-- Automated parser and scoring fixtures in CI.
-
-Detailed trade-offs and roadmap: [Limitations and roadmap](docs/limitations-and-roadmap.md).
+Use only public business information for a legitimate, documented purpose. Respect applicable privacy, marketing, anti-spam, platform, and data-retention requirements. Verify every candidate before contacting them and honor suppression or opt-out status.
 
 ## Documentation
 
 | Guide | Purpose |
 |---|---|
+| [System overview](docs/system-overview.md) | Full feature list, 14-step flow, evidence tiers, and technology stack |
 | [Architecture](docs/architecture.md) | System topology, workflow stages, and data movement |
 | [Setup](docs/setup-guide.md) | Import order, credentials, resource binding, and first run |
 | [Configuration reference](docs/configuration-reference.md) | Control fields, defaults, bounds, and strictness modes |
@@ -334,11 +144,8 @@ Detailed trade-offs and roadmap: [Limitations and roadmap](docs/limitations-and-
 | [Security and privacy](docs/security-and-privacy.md) | Secret handling, publication safety, and responsible use |
 | [Limitations and roadmap](docs/limitations-and-roadmap.md) | Boundaries, trade-offs, and next engineering phases |
 
-## Responsible use
-
-Use only public business information for a legitimate, documented purpose. Respect applicable privacy, marketing, anti-spam, platform, and data-retention requirements. Verify every candidate before contacting them and honor suppression or opt-out status.
-
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
+I'm Abdul Rehman. You can reach me on [LinkedIn](https://linkedin.com/in/abdul4rehman215), and my other work is on [GitHub](https://github.com/abdul4rehman215).
